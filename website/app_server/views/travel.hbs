@@ -6,6 +6,8 @@
 <ul id="sites">
   {{#each trips}}
     {{> trip}}
+  {{else}}
+    <li>There are no trips available right now.</li>
   {{/each}}
 </ul>
 </div>

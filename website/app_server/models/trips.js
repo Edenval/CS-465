@@ -1,7 +1,9 @@
-// Module Two keeps the trip details in local data.
-// Later modules can replace this with a database-backed model.
-const trips = require('../../data/trips.json');
+const fs = require('fs');
+const path = require('path');
 
-const listTrips = () => trips.map((trip) => ({ ...trip }));
+const tripsFile = path.join(__dirname, '..', '..', 'data', 'trips.json');
+
+// Read the trip list from JSON so the Travel page uses the current file data.
+const listTrips = () => JSON.parse(fs.readFileSync(tripsFile, 'utf8'));
 
 module.exports = { listTrips };

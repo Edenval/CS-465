@@ -8,8 +8,7 @@ const news = showPage('news', 'News');
 const about = showPage('about', 'About');
 const contact = showPage('contact', 'Contact');
 
-// The original contact form is kept for the page design. This coursework
-// version does not have an email service or persistent message storage.
+
 const contactSubmitted = (req, res) => {
   res.render('contact', {
     title: 'Contact | Travlr Getaways',

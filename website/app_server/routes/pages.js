@@ -9,7 +9,6 @@ router.get('/about', pages.about);
 router.get('/contact', pages.contact);
 router.post('/contact', pages.contactSubmitted);
 
-// Old .html URLs remain usable, but redirect to the MVC versions.
 const oldPagePaths = {
   '/index.html': '/', '/travel.html': '/travel',
   '/rooms.html': '/rooms', '/meals.html': '/meals',

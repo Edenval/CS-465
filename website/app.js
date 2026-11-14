@@ -16,7 +16,6 @@ hbs.registerPartials(path.join(viewsPath, 'partials'));
 app.disable('x-powered-by');
 app.use(express.urlencoded({ extended: false }));
 
-// Create the navigation state once for the shared header and footer.
 app.use((req, res, next) => {
   res.locals.year = new Date().getFullYear();
   res.locals.navigation = [
@@ -31,10 +30,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// The active page is set by its controller and used by both partials.
 hbs.registerHelper('isActive', (currentPage, menuPage) => currentPage === menuPage);
 
-// Controller routes take priority over files in public/.
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
 app.use('/', pagesRouter);

@@ -2,7 +2,7 @@
   "name": "travlr",
   "version": "1.0.0",
   "private": true,
-  "description": "Travlr Getaways customer site - CS 465 Module Two MVC and HBS",
+  "description": "Travlr Getaways customer site - CS 465 Module Three JSON and Handlebars",
   "scripts": {
     "start": "node ./bin/www",
     "test": "node --test"
