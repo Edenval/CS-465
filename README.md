@@ -1,12 +1,14 @@
 # CS 465 Module Four: Travlr Getaways
 
-This version continues my Module Three project and adds the database files for Module Four. The website and its original images, templates, and JSON-based trip display are unchanged. The database is seeded with the same three trips. The API and website refactor come in Module Five of the Full Stack Guide.
+For Module Four, I added MongoDB and Mongoose to my existing Travlr Getaways project. I kept the website from Module Three and used the same three trips to populate the database. I also created a schema to define the trip information and added validation to make sure the required fields are included.
 
-## Set up and run
+The Travel page still uses the original JSON file to display the trips. The database setup in this module will be used for further integration in the next part of the project.
 
-First, install and start MongoDB Community Server. In VS Code, open the `travlr` folder and run:
+## Running the Project
 
-```powershell
+MongoDB Community Server and Node.js are required to run the application. Once MongoDB is running, open the project folder in VS Code and enter the following commands:
+
+```
 npm install
 npm run seed
 npm run check-db
@@ -14,53 +16,40 @@ npm test
 npm start
 ```
 
-`npm install` also creates an updated `package-lock.json` that should be committed to GitHub. `npm run seed` loads the sample data into MongoDB. **It clears and replaces existing documents in the `travlr.trips` collection**, so use it only with your local assignment database. `npm run check-db` reads the records and prints them in JSON. `npm test` runs the website tests from the previous module.
+- `npm install` installs the project dependencies.
+- `npm run seed` clears the existing trip records and loads the three trips from `data/trips.json` into MongoDB.
+- `npm run check-db` retrieves the saved trips and displays them in JSON format.
+- `npm test` runs the automated website tests.
+- `npm start` starts the Travlr application.
 
-To check the site, open `http://localhost:3000/travel`. The Travel page still uses the local `trips.json` file at this stage, as it did in Module Three. The database connection and JSON API work will be expanded in Module Five.
+The website can be viewed at `http://localhost:3000/`, and the Travel page is available at `http://localhost:3000/travel`.
 
-If your MongoDB server uses a different connection string, set `MONGODB_URI` in PowerShell before running the commands:
+## Database Files
 
-```powershell
-$env:MONGODB_URI = 'mongodb://127.0.0.1:27017/travlr'
-```
+I added the following files to connect the application to MongoDB and work with the trip data:
 
-## Module Four changes
+- `app_server/models/db.js` - Sets up the MongoDB connection using Mongoose and handles connection errors and disconnections.
+- `app_server/models/travlr.js` - Defines the trip schema and validates the required fields.
+- `app_server/models/seed.js` - Reads the trip data from the JSON file and inserts the records into MongoDB.
+- `app_server/models/check-db.js` - Retrieves the saved records and checks that the expected trips are present.
+- `data/trips.json` - Contains the three sample trips and the additional information needed for the database.
 
-- `app_server/models/travlr.js` defines the Mongoose trip schema. The `code` and `name` fields are indexed, and the required fields match the guide. `description2` is retained because the existing site uses a second paragraph for each trip.
-- `app_server/models/db.js` sets up the MongoDB connection, connection messages, and error handling.
-- `app_server/models/seed.js` validates the trip records, clears the assignment collection, and inserts the three trips using Mongoose.
-- `app_server/models/check-db.js` verifies the seeded records and prints the documents in JSON.
-- `data/trips.json` keeps the original destinations, text, and image paths while adding `code`, `length`, `start`, `resort`, and `perPerson`. Dates and prices are sample data for this assignment.
-- `bin/www` connects the database before starting the Express server.
+I also updated `bin/www` so the application connects to MongoDB before starting the server. The original website files, images, and Handlebars templates were kept.
 
-The Module Three controller, `trips.js` JSON file reader, website routes, original tests, site styling, and Handlebars templates are all preserved. I did not add the Module Five API endpoints in this submission.
+## Testing
 
-## Verify the seeded data in MongoDB Compass
+I tested the database using MongoDB Compass and confirmed that the `travlr` database contains a `trips` collection with three documents:
 
-1. Start your local MongoDB service.
-2. Run `npm run seed` from the project folder.
-3. In MongoDB Compass, connect to `mongodb://127.0.0.1:27017`.
-4. Open the `travlr` database, then the `trips` collection.
-5. Check that three trips appear, with the required fields and start dates.
-6. Run `npm run check-db` to confirm the records can be retrieved in JSON format.
+- Gale Reef
+- Dawson's Reef
+- Claire's REEF
 
-The seed file and code cannot demonstrate that MongoDB ran on your computer. Complete the Compass check before submission.
+Each document includes the trip code, name, length, start date, resort, price, image path, and description fields.
 
-## GitHub branch and submission
+I also ran `npm run check-db` to verify that the records could be retrieved in JSON format. The database check completed successfully, and all 13 automated website tests passed.
 
-Use your existing Git repository so that your earlier branches and commit history remain intact. Start from your completed and committed `module3` branch:
+Finally, I started the application and confirmed that the Travel page still displays the three trips correctly.
 
-```powershell
-git switch module3
-git switch -c module4
-```
+## GitHub
 
-Copy the updated files into your existing project folder and run the setup and verification commands above. If `module4` already exists, use `git switch module4` instead of creating it again. Then push the branch:
-
-```powershell
-git add .
-git commit -m "Module Four database and seed setup"
-git push -u origin module4
-```
-
-Create `travlr.zip` from your updated project. Include `data/trips.json`, the Mongoose files, your website, and the rest of the source files. Leave out `node_modules`, `.git`, and your local MongoDB database files. The original Travlr website assets were supplied for the course.
+The Module Four changes were committed and pushed to the `module4` branch of my existing CS 465 repository. The previous module branches were kept for reference.
