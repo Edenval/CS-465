@@ -45,13 +45,17 @@
               "pm.test(\"Trip collection contains the seeded records\", function () {",
               "  const trips = pm.response.json();",
               "  pm.expect(trips).to.be.an(\"array\");",
-              "  pm.expect(trips.map(t => t.code)).to.include.members([\"GALE\", \"DAWS\", \"CLAI\"]);",
-              "  for (const code of [\"GALE\", \"DAWS\", \"CLAI\"]) {",
+              "  pm.expect(trips.map(t => t.code)).to.include.members([\"GALE001\", \"DAWS002\", \"CLAI003\"]);",
+              "  for (const code of [\"GALE001\", \"DAWS002\", \"CLAI003\"]) {",
               "    const trip = trips.find(t => t.code === code);",
               "    pm.expect(trip.name).to.be.a(\"string\");",
               "    pm.expect(trip.image).to.be.a(\"string\");",
               "    pm.expect(trip.description).to.be.a(\"string\");",
               "    pm.expect(trip.description2).to.be.a(\"string\");",
+              "    pm.expect(trip.length).to.be.a(\"string\");",
+              "    pm.expect(trip.start).to.be.a(\"string\");",
+              "    pm.expect(trip.resort).to.be.a(\"string\");",
+              "    pm.expect(trip.perPerson).to.be.a(\"string\");",
               "  }",
               "});"
             ]
@@ -70,14 +74,14 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/trips/GALE",
+          "raw": "{{baseUrl}}/api/trips/GALE001",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "trips",
-            "GALE"
+            "GALE001"
           ]
         }
       },
@@ -94,7 +98,11 @@
               "pm.test(\"Selected trip matches the seed data\", function () {",
               "  const trip = pm.response.json();",
               "  pm.expect(trip).to.be.an(\"object\");",
-              "  pm.expect(trip.code).to.eql(\"GALE\");",
+              "  pm.expect(trip.code).to.eql(\"GALE001\");",
+              "  pm.expect(trip.length).to.eql(\"3 days\");",
+              "  pm.expect(trip.start).to.eql(\"2027-03-15T00:00:00.000Z\");",
+              "  pm.expect(trip.resort).to.eql(\"Travlr Island Resort\");",
+              "  pm.expect(trip.perPerson).to.eql(\"$350\");",
               "  pm.expect(trip.name).to.eql(\"Gale Reef\");",
               "  pm.expect(trip.image).to.eql(\"/images/reef1.jpg\");",
               "  pm.expect(trip.description).to.eql(\"Gale Reef is a good choice for travelers who want to spend the day exploring the water and enjoying the coast. Its clear blue surroundings make it a memorable stop on a beach vacation.\");",
@@ -116,14 +124,14 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/trips/DAWS",
+          "raw": "{{baseUrl}}/api/trips/DAWS002",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "trips",
-            "DAWS"
+            "DAWS002"
           ]
         }
       },
@@ -140,7 +148,11 @@
               "pm.test(\"Selected trip matches the seed data\", function () {",
               "  const trip = pm.response.json();",
               "  pm.expect(trip).to.be.an(\"object\");",
-              "  pm.expect(trip.code).to.eql(\"DAWS\");",
+              "  pm.expect(trip.code).to.eql(\"DAWS002\");",
+              "  pm.expect(trip.length).to.eql(\"4 days\");",
+              "  pm.expect(trip.start).to.eql(\"2027-05-10T00:00:00.000Z\");",
+              "  pm.expect(trip.resort).to.eql(\"Travlr Island Resort\");",
+              "  pm.expect(trip.perPerson).to.eql(\"$420\");",
               "  pm.expect(trip.name).to.eql(\"Dawson’s Reef\");",
               "  pm.expect(trip.image).to.eql(\"/images/reef2.jpg\");",
               "  pm.expect(trip.description).to.eql(\"Dawson’s Reef offers a different view of the underwater scenery, with colorful reef formations and plenty to explore. It is a nice option for anyone who wants a quieter part of the trip.\");",
@@ -162,14 +174,14 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/trips/CLAI",
+          "raw": "{{baseUrl}}/api/trips/CLAI003",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "trips",
-            "CLAI"
+            "CLAI003"
           ]
         }
       },
@@ -186,7 +198,11 @@
               "pm.test(\"Selected trip matches the seed data\", function () {",
               "  const trip = pm.response.json();",
               "  pm.expect(trip).to.be.an(\"object\");",
-              "  pm.expect(trip.code).to.eql(\"CLAI\");",
+              "  pm.expect(trip.code).to.eql(\"CLAI003\");",
+              "  pm.expect(trip.length).to.eql(\"5 days\");",
+              "  pm.expect(trip.start).to.eql(\"2027-07-20T00:00:00.000Z\");",
+              "  pm.expect(trip.resort).to.eql(\"Travlr Island Resort\");",
+              "  pm.expect(trip.perPerson).to.eql(\"$500\");",
               "  pm.expect(trip.name).to.eql(\"Claire’s REEF\");",
               "  pm.expect(trip.image).to.eql(\"/images/reef3.jpg\");",
               "  pm.expect(trip.description).to.eql(\"Claire’s REEF is another destination on the Travlr itinerary, known for its bright water and scenic reef views. It is a great place to slow down and appreciate the surroundings.\");",
@@ -208,14 +224,14 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/trips/gale",
+          "raw": "{{baseUrl}}/api/trips/gale001",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "trips",
-            "gale"
+            "gale001"
           ]
         }
       },
@@ -232,7 +248,11 @@
               "pm.test(\"Selected trip matches the seed data\", function () {",
               "  const trip = pm.response.json();",
               "  pm.expect(trip).to.be.an(\"object\");",
-              "  pm.expect(trip.code).to.eql(\"GALE\");",
+              "  pm.expect(trip.code).to.eql(\"GALE001\");",
+              "  pm.expect(trip.length).to.eql(\"3 days\");",
+              "  pm.expect(trip.start).to.eql(\"2027-03-15T00:00:00.000Z\");",
+              "  pm.expect(trip.resort).to.eql(\"Travlr Island Resort\");",
+              "  pm.expect(trip.perPerson).to.eql(\"$350\");",
               "  pm.expect(trip.name).to.eql(\"Gale Reef\");",
               "  pm.expect(trip.image).to.eql(\"/images/reef1.jpg\");",
               "  pm.expect(trip.description).to.eql(\"Gale Reef is a good choice for travelers who want to spend the day exploring the water and enjoying the coast. Its clear blue surroundings make it a memorable stop on a beach vacation.\");",

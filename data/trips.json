@@ -1,20 +1,32 @@
 [
   {
-    "code": "GALE",
+    "code": "GALE001",
+    "length": "3 days",
+    "start": "2027-03-15T00:00:00.000Z",
+    "resort": "Travlr Island Resort",
+    "perPerson": "$350",
     "name": "Gale Reef",
     "image": "/images/reef1.jpg",
     "description": "Gale Reef is a good choice for travelers who want to spend the day exploring the water and enjoying the coast. Its clear blue surroundings make it a memorable stop on a beach vacation.",
     "description2": "Visitors can take their time looking around the reef, relaxing on the boat, and taking in the views before heading back to shore."
   },
   {
-    "code": "DAWS",
+    "code": "DAWS002",
+    "length": "4 days",
+    "start": "2027-05-10T00:00:00.000Z",
+    "resort": "Travlr Island Resort",
+    "perPerson": "$420",
     "name": "Dawson’s Reef",
     "image": "/images/reef2.jpg",
     "description": "Dawson’s Reef offers a different view of the underwater scenery, with colorful reef formations and plenty to explore. It is a nice option for anyone who wants a quieter part of the trip.",
     "description2": "Spend some time in the water or enjoy the scenery from above. Either way, this stop gives visitors another chance to experience the area at their own pace."
   },
   {
-    "code": "CLAI",
+    "code": "CLAI003",
+    "length": "5 days",
+    "start": "2027-07-20T00:00:00.000Z",
+    "resort": "Travlr Island Resort",
+    "perPerson": "$500",
     "name": "Claire’s REEF",
     "image": "/images/reef3.jpg",
     "description": "Claire’s REEF is another destination on the Travlr itinerary, known for its bright water and scenic reef views. It is a great place to slow down and appreciate the surroundings.",

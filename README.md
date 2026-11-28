@@ -7,12 +7,12 @@ The Travel page now gets its trip data from a REST API. I moved the data access 
 Use Node.js 18 or later and start a local MongoDB server. From the `travlr` folder, run:
 
 ```powershell
-npm install
+npm ci
 npm run seed
 npm start
 ```
 
-Use `npm install` for the first setup so the existing package lock is updated with Mongoose. The seed script reads `data/trips.json` and inserts or updates trips by code without deleting other records. The default database is `travlr` at `mongodb://127.0.0.1:27017/travlr`. Set the `MONGODB_URI` environment variable before seeding and starting the application to use a different database.
+The seed script reads `data/trips.json` and inserts or updates trips by code. It also removes the older short-code copies of the sample trips, if present. Other records are left alone. The default database is `travlr` at `mongodb://127.0.0.1:27017/travlr`. Set the `MONGODB_URI` environment variable before seeding and starting the application to use a different database.
 
 The home page is at http://localhost:3000/ and the Travel page is at http://localhost:3000/travel. The default port is 3000. Set `PORT` to use another port.
 
@@ -21,9 +21,9 @@ The home page is at http://localhost:3000/ and the Travel page is at http://loca
 | Method | Endpoint | Response |
 | --- | --- | --- |
 | GET | `/api/trips` | Array of trip records (200) |
-| GET | `/api/trips/GALE` | Gale Reef record (200) |
-| GET | `/api/trips/DAWS` | Dawson’s Reef record (200) |
-| GET | `/api/trips/CLAI` | Claire’s REEF record (200) |
+| GET | `/api/trips/GALE001` | Gale Reef record (200) |
+| GET | `/api/trips/DAWS002` | Dawson’s Reef record (200) |
+| GET | `/api/trips/CLAI003` | Claire’s REEF record (200) |
 | GET | `/api/trips/UNKNOWN` | Trip not found (404) |
 
 Both trip handlers use Mongoose's `find()` method. The list handler queries the entire collection. The detail handler uses the tripCode route parameter to find a matching trip by its code and returns the record as a JSON object. If a database query fails, the API returns a JSON error with status 500. Unknown API routes return 404.
@@ -38,7 +38,7 @@ The Travel controller makes a GET request to `/api/trips`, parses the JSON respo
 - `app_api/routes/index.js` - API endpoint definitions
 - `app_server/controllers/travel.js` - Retrieves trip data over HTTP
 - `app_server/views/` - Existing Handlebars templates and partials
-- `data/trips.json` - Initial trip records, now with unique codes
+- `data/trips.json` - Initial trip records with the original Module Four codes, dates, prices, and descriptions
 - `scripts/seed.js` - Loads the initial data into MongoDB
 
 ## Testing

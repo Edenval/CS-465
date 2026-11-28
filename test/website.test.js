@@ -141,7 +141,7 @@ for (const trip of trips) {
 }
 
 test('trip codes are case insensitive', async () => {
-  assert.deepEqual(await getJson('/api/trips/gale', 200), trips[0]);
+  assert.deepEqual(await getJson('/api/trips/gale001', 200), trips[0]);
 });
 
 test('missing trips return JSON and HTTP 404', async () => {
@@ -173,7 +173,7 @@ test('failed model queries return HTTP 500 with a JSON message', async () => {
   queryError = true;
   try {
     assert.deepEqual(await getJson('/api/trips', 500), { message: 'Unable to retrieve trips.' });
-    assert.deepEqual(await getJson('/api/trips/GALE', 500), { message: 'Unable to retrieve the trip.' });
+    assert.deepEqual(await getJson('/api/trips/GALE001', 500), { message: 'Unable to retrieve the trip.' });
   } finally {
     queryError = false;
   }

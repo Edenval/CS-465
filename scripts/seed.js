@@ -14,6 +14,14 @@ async function seed() {
         runValidators: true
       });
     }
+    // Remove the earlier short-code copies of these sample trips, if present.
+    const oldCodes = { GALE001: 'GALE', DAWS002: 'DAWS', CLAI003: 'CLAI' };
+    const oldTrips = trips.filter(trip => oldCodes[trip.code]).map(trip => ({
+      code: oldCodes[trip.code],
+      name: trip.name,
+      image: trip.image
+    }));
+    if (oldTrips.length) await Trip.deleteMany({ $or: oldTrips });
     console.log(`Imported ${trips.length} trips.`);
   } catch (error) {
     console.error('Could not import trips:', error.message);
