@@ -1,0 +1,326 @@
+{
+  "info": {
+    "name": "Travlr Module Five",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "All trips",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Trip collection contains the seeded records\", function () {",
+              "  const trips = pm.response.json();",
+              "  pm.expect(trips).to.be.an(\"array\");",
+              "  pm.expect(trips.map(t => t.code)).to.include.members([\"GALE\", \"DAWS\", \"CLAI\"]);",
+              "  for (const code of [\"GALE\", \"DAWS\", \"CLAI\"]) {",
+              "    const trip = trips.find(t => t.code === code);",
+              "    pm.expect(trip.name).to.be.a(\"string\");",
+              "    pm.expect(trip.image).to.be.a(\"string\");",
+              "    pm.expect(trip.description).to.be.a(\"string\");",
+              "    pm.expect(trip.description2).to.be.a(\"string\");",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gale Reef",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips/GALE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips",
+            "GALE"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Selected trip matches the seed data\", function () {",
+              "  const trip = pm.response.json();",
+              "  pm.expect(trip).to.be.an(\"object\");",
+              "  pm.expect(trip.code).to.eql(\"GALE\");",
+              "  pm.expect(trip.name).to.eql(\"Gale Reef\");",
+              "  pm.expect(trip.image).to.eql(\"/images/reef1.jpg\");",
+              "  pm.expect(trip.description).to.eql(\"Gale Reef is a good choice for travelers who want to spend the day exploring the water and enjoying the coast. Its clear blue surroundings make it a memorable stop on a beach vacation.\");",
+              "  pm.expect(trip.description2).to.eql(\"Visitors can take their time looking around the reef, relaxing on the boat, and taking in the views before heading back to shore.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dawson’s Reef",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips/DAWS",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips",
+            "DAWS"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Selected trip matches the seed data\", function () {",
+              "  const trip = pm.response.json();",
+              "  pm.expect(trip).to.be.an(\"object\");",
+              "  pm.expect(trip.code).to.eql(\"DAWS\");",
+              "  pm.expect(trip.name).to.eql(\"Dawson’s Reef\");",
+              "  pm.expect(trip.image).to.eql(\"/images/reef2.jpg\");",
+              "  pm.expect(trip.description).to.eql(\"Dawson’s Reef offers a different view of the underwater scenery, with colorful reef formations and plenty to explore. It is a nice option for anyone who wants a quieter part of the trip.\");",
+              "  pm.expect(trip.description2).to.eql(\"Spend some time in the water or enjoy the scenery from above. Either way, this stop gives visitors another chance to experience the area at their own pace.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claire’s REEF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips/CLAI",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips",
+            "CLAI"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Selected trip matches the seed data\", function () {",
+              "  const trip = pm.response.json();",
+              "  pm.expect(trip).to.be.an(\"object\");",
+              "  pm.expect(trip.code).to.eql(\"CLAI\");",
+              "  pm.expect(trip.name).to.eql(\"Claire’s REEF\");",
+              "  pm.expect(trip.image).to.eql(\"/images/reef3.jpg\");",
+              "  pm.expect(trip.description).to.eql(\"Claire’s REEF is another destination on the Travlr itinerary, known for its bright water and scenic reef views. It is a great place to slow down and appreciate the surroundings.\");",
+              "  pm.expect(trip.description2).to.eql(\"The stop rounds out the reef visits with more time to enjoy the ocean, take photos, and make the most of the day by the water.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lowercase trip code",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips/gale",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips",
+            "gale"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Selected trip matches the seed data\", function () {",
+              "  const trip = pm.response.json();",
+              "  pm.expect(trip).to.be.an(\"object\");",
+              "  pm.expect(trip.code).to.eql(\"GALE\");",
+              "  pm.expect(trip.name).to.eql(\"Gale Reef\");",
+              "  pm.expect(trip.image).to.eql(\"/images/reef1.jpg\");",
+              "  pm.expect(trip.description).to.eql(\"Gale Reef is a good choice for travelers who want to spend the day exploring the water and enjoying the coast. Its clear blue surroundings make it a memorable stop on a beach vacation.\");",
+              "  pm.expect(trip.description2).to.eql(\"Visitors can take their time looking around the reef, relaxing on the boat, and taking in the views before heading back to shore.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing trip",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/trips/UNKNOWN",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "trips",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Error message\", function () {",
+              "  pm.expect(pm.response.json().message).to.eql(\"Trip not found.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown API route",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/unknown",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "unknown"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"JSON content type\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "pm.test(\"Error message\", function () {",
+              "  pm.expect(pm.response.json().message).to.eql(\"API route not found.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,55 +1,50 @@
-# CS 465 Module Four: Travlr Getaways
+# CS 465 Module Five: Travlr Getaways
 
-For Module Four, I added MongoDB and Mongoose to my existing Travlr Getaways project. I kept the website from Module Three and used the same three trips to populate the database. I also created a schema to define the trip information and added validation to make sure the required fields are included.
+The Travel page now gets its trip data from a REST API. I moved the data access into `app_api`, which uses Mongoose to query MongoDB. The controllers in `app_server` still handle the website and its Handlebars views. The original page layout, images, and trip descriptions are unchanged.
 
-The Travel page still uses the original JSON file to display the trips. The database setup in this module will be used for further integration in the next part of the project.
+## Running the project
 
-## Running the Project
+Use Node.js 18 or later and start a local MongoDB server. From the `travlr` folder, run:
 
-MongoDB Community Server and Node.js are required to run the application. Once MongoDB is running, open the project folder in VS Code and enter the following commands:
-
-```
+```powershell
 npm install
 npm run seed
-npm run check-db
-npm test
 npm start
 ```
 
-- `npm install` installs the project dependencies.
-- `npm run seed` clears the existing trip records and loads the three trips from `data/trips.json` into MongoDB.
-- `npm run check-db` retrieves the saved trips and displays them in JSON format.
-- `npm test` runs the automated website tests.
-- `npm start` starts the Travlr application.
+Use `npm install` for the first setup so the existing package lock is updated with Mongoose. The seed script reads `data/trips.json` and inserts or updates trips by code without deleting other records. The default database is `travlr` at `mongodb://127.0.0.1:27017/travlr`. Set the `MONGODB_URI` environment variable before seeding and starting the application to use a different database.
 
-The website can be viewed at `http://localhost:3000/`, and the Travel page is available at `http://localhost:3000/travel`.
+The home page is at http://localhost:3000/ and the Travel page is at http://localhost:3000/travel. The default port is 3000. Set `PORT` to use another port.
 
-## Database Files
+## API routes
 
-I added the following files to connect the application to MongoDB and work with the trip data:
+| Method | Endpoint | Response |
+| --- | --- | --- |
+| GET | `/api/trips` | Array of trip records (200) |
+| GET | `/api/trips/GALE` | Gale Reef record (200) |
+| GET | `/api/trips/DAWS` | Dawson’s Reef record (200) |
+| GET | `/api/trips/CLAI` | Claire’s REEF record (200) |
+| GET | `/api/trips/UNKNOWN` | Trip not found (404) |
 
-- `app_server/models/db.js` - Sets up the MongoDB connection using Mongoose and handles connection errors and disconnections.
-- `app_server/models/travlr.js` - Defines the trip schema and validates the required fields.
-- `app_server/models/seed.js` - Reads the trip data from the JSON file and inserts the records into MongoDB.
-- `app_server/models/check-db.js` - Retrieves the saved records and checks that the expected trips are present.
-- `data/trips.json` - Contains the three sample trips and the additional information needed for the database.
+Both trip handlers use Mongoose's `find()` method. The list handler queries the entire collection. The detail handler uses the tripCode route parameter to find a matching trip by its code and returns the record as a JSON object. If a database query fails, the API returns a JSON error with status 500. Unknown API routes return 404.
 
-I also updated `bin/www` so the application connects to MongoDB before starting the server. The original website files, images, and Handlebars templates were kept.
+The Travel controller makes a GET request to `/api/trips`, parses the JSON response, and passes the array to the existing trip template. It does not query MongoDB or read the seed file directly. An unsuccessful API request is passed to the website error handler.
+
+## Project files
+
+- `app_api/models/db.js` - MongoDB connection
+- `app_api/models/travlr.js` - Mongoose trip schema
+- `app_api/controllers/trips.js` - Trip queries and JSON responses
+- `app_api/routes/index.js` - API endpoint definitions
+- `app_server/controllers/travel.js` - Retrieves trip data over HTTP
+- `app_server/views/` - Existing Handlebars templates and partials
+- `data/trips.json` - Initial trip records, now with unique codes
+- `scripts/seed.js` - Loads the initial data into MongoDB
 
 ## Testing
 
-I tested the database using MongoDB Compass and confirmed that the `travlr` database contains a `trips` collection with three documents:
+With the database seeded and the application running, import `postman/Travlr.postman_collection.json` into Postman. Run the collection using its default `baseUrl` of `http://localhost:3000`. The requests check the trip list, individual records, code matching, JSON responses, and missing resources.
 
-- Gale Reef
-- Dawson's Reef
-- Claire's REEF
+Run `npm test` for the additional website and API checks. These use test trip records in place of database queries, so MongoDB is not required for this command. Postman should still be run against the actual MongoDB-backed application.
 
-Each document includes the trip code, name, length, start date, resort, price, image path, and description fields.
-
-I also ran `npm run check-db` to verify that the records could be retrieved in JSON format. The database check completed successfully, and all 13 automated website tests passed.
-
-Finally, I started the application and confirmed that the Travel page still displays the three trips correctly.
-
-## GitHub
-
-The Module Four changes were committed and pushed to the `module4` branch of my existing CS 465 repository. The previous module branches were kept for reference.
+The original Travlr website assets were provided with the course. The contact form remains a demonstration and does not send messages.

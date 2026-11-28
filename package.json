@@ -2,12 +2,11 @@
   "name": "travlr",
   "version": "1.0.0",
   "private": true,
-  "description": "Travlr Getaways - CS 465 Module Four MongoDB and Mongoose",
+  "description": "Travlr Getaways - CS 465 Module Five REST API",
   "scripts": {
     "start": "node ./bin/www",
     "test": "node --test",
-    "seed": "node app_server/models/seed.js",
-    "check-db": "node app_server/models/check-db.js"
+    "seed": "node scripts/seed.js"
   },
   "engines": {
     "node": ">=18"
@@ -15,6 +14,6 @@
   "dependencies": {
     "express": "^4.21.2",
     "hbs": "^4.2.0",
-    "mongoose": "^8.24.10"
+    "mongoose": "^8.0.0"
   }
 }
