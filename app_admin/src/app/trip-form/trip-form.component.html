@@ -1,0 +1,47 @@
+<form #tripForm="ngForm" (ngSubmit)="submit(tripForm)" class="card card-body shadow-sm" novalidate>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="code">Trip code</label>
+      <input id="code" name="code" class="form-control" [(ngModel)]="draft.code" required pattern="[A-Za-z0-9_-]+" [readOnly]="editing">
+      @if (editing) { <small class="text-secondary">The code identifies this trip and cannot be changed.</small> }
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="name">Trip name</label>
+      <input id="name" name="name" class="form-control" [(ngModel)]="draft.name" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="length">Length</label>
+      <input id="length" name="length" class="form-control" [(ngModel)]="draft.length" required placeholder="3 days">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="start">Start date</label>
+      <input id="start" name="start" type="date" class="form-control" [(ngModel)]="draft.start" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="perPerson">Price per person</label>
+      <input id="perPerson" name="perPerson" class="form-control" [(ngModel)]="draft.perPerson" required placeholder="$350">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="resort">Resort</label>
+      <input id="resort" name="resort" class="form-control" [(ngModel)]="draft.resort" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="image">Image path</label>
+      <input id="image" name="image" class="form-control" [(ngModel)]="draft.image" required placeholder="/images/reef1.jpg">
+      <small class="text-secondary">Use a path from the existing public/images folder.</small>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">Description</label>
+      <textarea id="description" name="description" rows="3" class="form-control" [(ngModel)]="draft.description" required></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description2">Additional description</label>
+      <textarea id="description2" name="description2" rows="3" class="form-control" [(ngModel)]="draft.description2" required></textarea>
+    </div>
+  </div>
+  @if (tripForm.invalid) { <p class="text-secondary small mt-3 mb-0">Complete all fields. Use letters, numbers, hyphens or underscores in the trip code.</p> }
+  <div class="d-flex gap-2 mt-4">
+    <button type="submit" class="btn btn-success" [disabled]="tripForm.invalid || saving">{{ saving ? 'Saving...' : (editing ? 'Update Trip' : 'Save Trip') }}</button>
+    <a class="btn btn-outline-secondary" routerLink="/trips">Cancel</a>
+  </div>
+</form>

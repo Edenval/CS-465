@@ -14,4 +14,7 @@ const tripSchema = new mongoose.Schema({
   description2: { type: String, required: true }
 }, { collection: 'trips', bufferCommands: false });
 
+// Prevent two trips from sharing a code.
+tripSchema.index({ code: 1 }, { unique: true, name: 'trip_code_unique' });
+
 module.exports = mongoose.model('Trip', tripSchema);

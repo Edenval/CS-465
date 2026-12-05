@@ -18,6 +18,7 @@ server.on('error', async (err) => {
 async function start() {
   try {
     await connect();
+    await Trip.init();
     server.listen(port, () => console.log(`Travlr running at http://localhost:${port}`));
   } catch (error) {
     console.error('Could not connect to MongoDB:', error.message);

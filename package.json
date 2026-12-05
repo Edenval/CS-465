@@ -2,10 +2,10 @@
   "name": "travlr",
   "version": "1.0.0",
   "private": true,
-  "description": "Travlr Getaways - CS 465 Module Five REST API",
+  "description": "Travlr Getaways - CS 465 Module Six Angular SPA",
   "scripts": {
     "start": "node ./bin/www",
-    "test": "node --test",
+    "test": "node --test test/website.test.js test/crud.test.js",
     "seed": "node scripts/seed.js"
   },
   "engines": {

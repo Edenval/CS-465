@@ -5,6 +5,11 @@ function createApiRouter(Trip) {
   const router = express.Router();
   const tripsController = createTripController(Trip);
 
+  router.use(express.json());
+
+  router.post('/trips', tripsController.tripsAdd);
+  router.put('/trips/:tripCode', tripsController.tripsUpdate);
+  router.delete('/trips/:tripCode', tripsController.tripsDelete);
   router.get('/trips', tripsController.tripsList);
   router.get('/trips/:tripCode', tripsController.tripsFindByCode);
 

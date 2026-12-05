@@ -1,50 +1,68 @@
-# CS 465 Module Five: Travlr Getaways
+# CS 465 Module Six: Travlr Getaways
 
-The Travel page now gets its trip data from a REST API. I moved the data access into `app_api`, which uses Mongoose to query MongoDB. The controllers in `app_server` still handle the website and its Handlebars views. The original page layout, images, and trip descriptions are unchanged.
+The project now has an Angular admin application for managing trips. The Express public website still renders its Handlebars pages using trip data from the API. The admin application uses the same API, so changes made through the admin screen are also reflected on the public Travel page.
 
 ## Running the project
 
-Use Node.js 18 or later and start a local MongoDB server. From the `travlr` folder, run:
+Use Node.js 22 LTS (22.12 or later), MongoDB 5.0 or later, and Chrome. The Angular project uses the 19.2 CLI and Bootstrap 5.3. Start MongoDB before running the Express server.
+
+From the `travlr` folder in VS Code:
 
 ```powershell
 npm ci
+npm test
 npm run seed
 npm start
 ```
 
-The seed script reads `data/trips.json` and inserts or updates trips by code. It also removes the older short-code copies of the sample trips, if present. Other records are left alone. The default database is `travlr` at `mongodb://127.0.0.1:27017/travlr`. Set the `MONGODB_URI` environment variable before seeding and starting the application to use a different database.
+The seed command is needed for a new database. If the three existing trips are already in the database, skip it to preserve existing changes. The database is `travlr` at `mongodb://127.0.0.1:27017/travlr` by default. The seed command inserts or updates the original three trips by code.
 
-The home page is at http://localhost:3000/ and the Travel page is at http://localhost:3000/travel. The default port is 3000. Set `PORT` to use another port.
+Leave Express running. Open a second terminal in the same project folder:
+
+```powershell
+cd app_admin
+npm install
+npm start
+```
+
+The first install creates `app_admin/package-lock.json`. Keep it in the project for subsequent installs. The local Angular CLI serves the admin application at http://localhost:4200/. The public Travel page is at http://localhost:3000/travel. Angular proxies `/api` and `/images` requests to Express through `proxy.conf.json`. If the Express port changes, update the proxy target and the public website link.
+
+## Module Six changes
+
+- `app_admin/src/app/models/trip.ts` defines the Trip class with the same fields used by MongoDB.
+- `trip-listing` retrieves trips through the data service and displays a card for each record.
+- `trip-card` displays each trip and provides Edit and Delete controls.
+- `add-trip` and `edit-trip` use the same form component. The edit form loads the existing record by code.
+- `trip-data.service.ts` handles HTTP GET, POST, PUT, and DELETE requests.
+- `app_api/controllers/trips.js` and `app_api/routes/index.js` support adding, updating, and deleting trips. The API checks required fields and returns JSON responses.
+
+The existing trip code serves as the identifier, so it is read-only on the edit screen. The schema has a unique index on trip codes. The original three trip records, website styles, and images are retained.
 
 ## API routes
 
-| Method | Endpoint | Response |
+| Method | Endpoint | Success response |
 | --- | --- | --- |
-| GET | `/api/trips` | Array of trip records (200) |
-| GET | `/api/trips/GALE001` | Gale Reef record (200) |
-| GET | `/api/trips/DAWS002` | Dawson’s Reef record (200) |
-| GET | `/api/trips/CLAI003` | Claire’s REEF record (200) |
-| GET | `/api/trips/UNKNOWN` | Trip not found (404) |
+| GET | `/api/trips` | Trip list (200) |
+| GET | `/api/trips/:tripCode` | Selected trip (200) |
+| POST | `/api/trips` | New trip (201) |
+| PUT | `/api/trips/:tripCode` | Updated trip (200) |
+| DELETE | `/api/trips/:tripCode` | Deletion message (200) |
 
-Both trip handlers use Mongoose's `find()` method. The list handler queries the entire collection. The detail handler uses the tripCode route parameter to find a matching trip by its code and returns the record as a JSON object. If a database query fails, the API returns a JSON error with status 500. Unknown API routes return 404.
-
-The Travel controller makes a GET request to `/api/trips`, parses the JSON response, and passes the array to the existing trip template. It does not query MongoDB or read the seed file directly. An unsuccessful API request is passed to the website error handler.
-
-## Project files
-
-- `app_api/models/db.js` - MongoDB connection
-- `app_api/models/travlr.js` - Mongoose trip schema
-- `app_api/controllers/trips.js` - Trip queries and JSON responses
-- `app_api/routes/index.js` - API endpoint definitions
-- `app_server/controllers/travel.js` - Retrieves trip data over HTTP
-- `app_server/views/` - Existing Handlebars templates and partials
-- `data/trips.json` - Initial trip records with the original Module Four codes, dates, prices, and descriptions
-- `scripts/seed.js` - Loads the initial data into MongoDB
+Missing trips return 404, invalid trip data returns 400, and duplicate trip codes return 409. Both the add and update requests use the fields code, name, length, start, resort, perPerson, image, description, and description2.
 
 ## Testing
 
-With the database seeded and the application running, import `postman/Travlr.postman_collection.json` into Postman. Run the collection using its default `baseUrl` of `http://localhost:3000`. The requests check the trip list, individual records, code matching, JSON responses, and missing resources.
+From the root project folder, `npm test` checks the Express website and API with mock trip records. From `app_admin`, run the following commands in a separate terminal after installing dependencies:
 
-Run `npm test` for the additional website and API checks. These use test trip records in place of database queries, so MongoDB is not required for this command. Postman should still be run against the actual MongoDB-backed application.
+```powershell
+npm run build
+npm test
+```
 
-The original Travlr website assets were provided with the course. The contact form remains a demonstration and does not send messages.
+The Angular tests use mock trips to check the card, listing, form, add/edit components, and HTTP methods. The test command uses ChromeHeadless.
+
+With Express and MongoDB running, import `postman/Travlr.postman_collection.json` into Postman. Run the requests in order using the default base URL `http://localhost:3000`. The collection includes the original GET requests and a CRUD test that creates, updates, and deletes a temporary trip (`PMTEST006`). If a previous test run was interrupted, delete that temporary trip before running the collection again. The original seed trips are not modified by the CRUD requests.
+
+## Source material
+
+The original Travlr website assets were provided with the course. The contact form remains a demonstration and does not send messages. The admin application is intended for local development; authentication is not included in this module.

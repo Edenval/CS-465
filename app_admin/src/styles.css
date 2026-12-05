@@ -1,0 +1,6 @@
+body { background: #f5f7f6; color: #243530; }
+.navbar { background: #244c40; }
+.navbar-brand img { max-height: 40px; }
+.card-img-top { height: 190px; object-fit: cover; }
+.card { border-color: #d6dfda; }
+main { max-width: 1360px; }
