@@ -2,6 +2,9 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const createApp = require('../app');
 const trips = require('../data/trips.json');
+const { issueToken } = require('../app_api/security/tokens');
+const secret = 'test-only-secret-not-for-deployment-123';
+const token = issueToken({ _id: 'admin1', email: 'test@example.com', name: 'Test Admin' }, secret);
 const records = trips.map(trip => ({ ...trip }));
 let server;
 let baseUrl;
@@ -37,7 +40,7 @@ const Trip = {
 
 before(async () => {
   server = await new Promise(resolve => {
-    const listening = createApp(Trip).listen(0, '127.0.0.1', () => resolve(listening));
+    const listening = createApp(Trip, { secret }).listen(0, '127.0.0.1', () => resolve(listening));
   });
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });
@@ -46,7 +49,7 @@ after(() => new Promise(resolve => server.close(resolve)));
 
 async function request(method, route, body, status) {
   const response = await fetch(baseUrl + route, {
-    method, headers: { 'Content-Type': 'application/json' },
+    method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   assert.equal(response.status, status);

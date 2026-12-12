@@ -3,9 +3,12 @@ const http = require('http');
 const createApp = require('../app');
 const { connect, disconnect } = require('../app_api/models/db');
 const Trip = require('../app_api/models/travlr');
+const User = require('../app_api/models/user');
+const secret = process.env.JWT_SECRET;
+const registrationKey = process.env.REGISTRATION_KEY;
 const port = Number(process.env.PORT) || 3000;
 
-const server = http.createServer(createApp(Trip));
+const server = http.createServer(createApp(Trip, { User, secret, registrationKey }));
 
 server.on('error', async (err) => {
   console.error(err.code === 'EADDRINUSE'
@@ -17,11 +20,15 @@ server.on('error', async (err) => {
 
 async function start() {
   try {
+    if (!secret || Buffer.byteLength(secret) < 32) {
+      throw new Error('Set JWT_SECRET using npm run setup:auth before starting Travlr.');
+    }
     await connect();
     await Trip.init();
+    await User.init();
     server.listen(port, () => console.log(`Travlr running at http://localhost:${port}`));
   } catch (error) {
-    console.error('Could not connect to MongoDB:', error.message);
+    console.error('Could not start Travlr:', error.message);
     process.exitCode = 1;
     await disconnect().catch(() => {});
   }

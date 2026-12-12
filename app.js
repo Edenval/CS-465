@@ -7,7 +7,7 @@ const travelRouter = require('./app_server/routes/travel');
 const pagesRouter = require('./app_server/routes/pages');
 const createApiRouter = require('./app_api/routes/index');
 
-function createApp(Trip) {
+function createApp(Trip, auth = {}) {
   const app = express();
 
   const viewsPath = path.join(__dirname, 'app_server', 'views');
@@ -35,7 +35,7 @@ function createApp(Trip) {
 
   hbs.registerHelper('isActive', (currentPage, menuPage) => currentPage === menuPage);
 
-  app.use('/api', createApiRouter(Trip));
+  app.use('/api', createApiRouter(Trip, auth));
   app.use('/', indexRouter);
   app.use('/travel', travelRouter);
   app.use('/', pagesRouter);

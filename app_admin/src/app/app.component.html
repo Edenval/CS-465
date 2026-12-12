@@ -1,6 +1,11 @@
 <nav class="navbar navbar-dark mb-4">
   <div class="container d-flex flex-wrap gap-2">
     <a class="navbar-brand" routerLink="/trips">Travlr Getaways | Admin</a>
+    @if (auth.isLoggedIn()) {
+      <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Log out</button>
+    } @else {
+      <a class="text-white" routerLink="/login">Log in</a>
+    }
     <a class="text-white" href="http://localhost:3000/travel" target="_blank" rel="noopener">Public website</a>
   </div>
 </nav>

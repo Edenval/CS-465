@@ -1,68 +1,73 @@
-# CS 465 Module Six: Travlr Getaways
+# CS 465 Module Seven: Travlr Getaways
 
-The project now has an Angular admin application for managing trips. The Express public website still renders its Handlebars pages using trip data from the API. The admin application uses the same API, so changes made through the admin screen are also reflected on the public Travel page.
+The public Travlr website and Angular trip management application use the same Express API and MongoDB database. This module adds login authentication to the admin application. Customers can still browse the public Travel page, but only authenticated administrators can add, edit or delete trips.
 
-## Running the project
+## Run the project
 
-Use Node.js 22 LTS (22.12 or later), MongoDB 5.0 or later, and Chrome. The Angular project uses the 19.2 CLI and Bootstrap 5.3. Start MongoDB before running the Express server.
-
-From the `travlr` folder in VS Code:
+Use Node.js 22.12 or newer, MongoDB 5.0 or newer, Postman and Chrome. Start MongoDB before running the server. From the root `travlr` folder:
 
 ```powershell
 npm ci
+npm run setup:auth
 npm test
 npm run seed
 npm start
 ```
 
-The seed command is needed for a new database. If the three existing trips are already in the database, skip it to preserve existing changes. The database is `travlr` at `mongodb://127.0.0.1:27017/travlr` by default. The seed command inserts or updates the original three trips by code.
+`setup:auth` generates a random signing secret and registration key in `.env` if they do not exist. Do not commit or submit `.env`. The seed command is only needed for a new database. Skip it if your trips are already present. MongoDB defaults to `mongodb://127.0.0.1:27017/travlr`.
 
-Leave Express running. Open a second terminal in the same project folder:
+Leave Express running. Open another terminal in the same project and run:
 
 ```powershell
 cd app_admin
-npm install
+npm ci
 npm start
 ```
 
-The first install creates `app_admin/package-lock.json`. Keep it in the project for subsequent installs. The local Angular CLI serves the admin application at http://localhost:4200/. The public Travel page is at http://localhost:3000/travel. Angular proxies `/api` and `/images` requests to Express through `proxy.conf.json`. If the Express port changes, update the proxy target and the public website link.
+Admin: http://localhost:4200/  
+Public Travel page: http://localhost:3000/travel
 
-## Module Six changes
+The Angular proxy forwards `/api` and `/images` to Express on port 3000.
 
-- `app_admin/src/app/models/trip.ts` defines the Trip class with the same fields used by MongoDB.
-- `trip-listing` retrieves trips through the data service and displays a card for each record.
-- `trip-card` displays each trip and provides Edit and Delete controls.
-- `add-trip` and `edit-trip` use the same form component. The edit form loads the existing record by code.
-- `trip-data.service.ts` handles HTTP GET, POST, PUT, and DELETE requests.
-- `app_api/controllers/trips.js` and `app_api/routes/index.js` support adding, updating, and deleting trips. The API checks required fields and returns JSON responses.
+## Security changes
 
-The existing trip code serves as the identifier, so it is read-only on the edit screen. The schema has a unique index on trip codes. The original three trip records, website styles, and images are retained.
+- The User model stores the administrator's name, email, salt and password hash in the `users` collection. Passwords are hashed with scrypt and a random salt.
+- The registration endpoint requires a private setup key. The login endpoint checks credentials and returns a signed JWT with a one-hour expiration.
+- The Express middleware verifies the token signature, issuer, audience, role and expiration before processing trip writes. GET requests remain public.
+- The Angular login form submits credentials to the API. The authentication service keeps the token in session storage, clears it on logout or expiration and supplies it to the HTTP interceptor. The interceptor sends the bearer token with trip writes.
+- Angular guards redirect guests to the login page instead of displaying the trip listing, add form or edit form. The API still checks write permissions independently of the client.
 
 ## API routes
 
-| Method | Endpoint | Success response |
-| --- | --- | --- |
-| GET | `/api/trips` | Trip list (200) |
-| GET | `/api/trips/:tripCode` | Selected trip (200) |
-| POST | `/api/trips` | New trip (201) |
-| PUT | `/api/trips/:tripCode` | Updated trip (200) |
-| DELETE | `/api/trips/:tripCode` | Deletion message (200) |
+| Method | Endpoint | Access | Success |
+| --- | --- | --- | --- |
+| GET | `/api/trips` | Public | 200 |
+| GET | `/api/trips/:tripCode` | Public | 200 |
+| POST | `/api/register` | Setup key | 201, JWT |
+| POST | `/api/login` | Credentials | 200, JWT |
+| POST | `/api/trips` | Admin JWT | 201 |
+| PUT | `/api/trips/:tripCode` | Admin JWT | 200 |
+| DELETE | `/api/trips/:tripCode` | Admin JWT | 200 |
 
-Missing trips return 404, invalid trip data returns 400, and duplicate trip codes return 409. Both the add and update requests use the fields code, name, length, start, resort, perPerson, image, description, and description2.
+Missing or invalid write tokens return 401. An incorrect password returns 401, missing registration key returns 403, invalid input returns 400, duplicate email or trip code returns 409, and missing trips return 404.
 
-## Testing
+## Testing with Postman
 
-From the root project folder, `npm test` checks the Express website and API with mock trip records. From `app_admin`, run the following commands in a separate terminal after installing dependencies:
+Import `postman/Travlr.postman_collection.json`. Set the collection's local `registrationKey` value to the `REGISTRATION_KEY` from `.env` and set `adminPassword` to a private test password between 12 and 128 characters (not your actual password). The default test email is `module7@example.test`. Choose a new test email for a repeated full collection run. Do not share or export populated credential variables.
 
-```powershell
-npm run build
-npm test
-```
+Run the collection in order. It creates an admin, tests invalid and valid logins, rejects unauthorized trip writes, then uses the login token to create, read, update and delete a temporary trip (`PMTEST007`). The token is cleared from collection variables at the end. If a run stops before cleanup, sign in and remove only the temporary test trip before repeating. The original trips are not modified. Registration is required only once per account; afterward the same email and password work in the Angular login form.
 
-The Angular tests use mock trips to check the card, listing, form, add/edit components, and HTTP methods. The test command uses ChromeHeadless.
+## Browser testing
 
-With Express and MongoDB running, import `postman/Travlr.postman_collection.json` into Postman. Run the requests in order using the default base URL `http://localhost:3000`. The collection includes the original GET requests and a CRUD test that creates, updates, and deletes a temporary trip (`PMTEST006`). If a previous test run was interrupted, delete that temporary trip before running the collection again. The original seed trips are not modified by the CRUD requests.
+1. Open the admin URL in a new private window. Confirm that the login page appears and the trip controls are absent.
+2. Try `/add-trip` and `/edit-trip/GALE001` while logged out. Both should return to login.
+3. Enter the test account email with an incorrect password of at least 12 characters. Confirm the error message and that login is still required.
+4. Sign in with the registered test account. Confirm the listing loads and Add Trip, Edit and Delete are available.
+5. Add a temporary trip, edit its name, reload the listing, check that the change persisted, and delete the temporary trip. Check the public Travel page before deleting to confirm it uses the same data.
+6. Log out and confirm the admin controls are no longer available. The public website should still work.
 
-## Source material
+The root `npm test` runs public site, trip CRUD and authentication tests against mock data, as well as token and password tests. To check the Angular build and run its unit tests, run `npm run build` and `npm test` from `app_admin`. Angular tests use ChromeHeadless.
 
-The original Travlr website assets were provided with the course. The contact form remains a demonstration and does not send messages. The admin application is intended for local development; authentication is not included in this module.
+## Local development scope
+
+The course-provided website assets, trip data and previous module features are retained. The contact form is a demonstration. The security implementation is intended for local coursework. Deployment would require HTTPS, login rate limiting, a reviewed JWT library, stronger session handling and a process for revoking active tokens. Do not use real credentials or expose the setup key publicly.

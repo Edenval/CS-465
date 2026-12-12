@@ -1,15 +1,22 @@
 const express = require('express');
 const createTripController = require('../controllers/trips');
+const createAuthController = require('../controllers/authentication');
+const { requireAdmin } = require('../security/tokens');
 
-function createApiRouter(Trip) {
+function createApiRouter(Trip, auth) {
   const router = express.Router();
   const tripsController = createTripController(Trip);
 
-  router.use(express.json());
+  const authentication = createAuthController(auth);
+  const admin = requireAdmin(auth.secret);
 
-  router.post('/trips', tripsController.tripsAdd);
-  router.put('/trips/:tripCode', tripsController.tripsUpdate);
-  router.delete('/trips/:tripCode', tripsController.tripsDelete);
+  router.use(express.json());
+  router.post('/register', authentication.register);
+  router.post('/login', authentication.login);
+
+  router.post('/trips', admin, tripsController.tripsAdd);
+  router.put('/trips/:tripCode', admin, tripsController.tripsUpdate);
+  router.delete('/trips/:tripCode', admin, tripsController.tripsDelete);
   router.get('/trips', tripsController.tripsList);
   router.get('/trips/:tripCode', tripsController.tripsFindByCode);
 
